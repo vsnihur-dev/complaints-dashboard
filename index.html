@@ -5,49 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complaints Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            margin: 20px 0;
+        }
+    </style>
 </head>
 <body>
-    <h1>Complaints Dashboard</h1>
-    <canvas id="complaintCountsChart"></canvas>
-    <canvas id="statusDistributionChart"></canvas>
-    <canvas id="topCategoriesChart"></canvas>
-    <canvas id="topSuppliersChart"></canvas>
-    <canvas id="topMarketsChart"></canvas>
+    <div class="container">
+        <h1>Complaints Dashboard</h1>
+        <canvas id="complaintsByPeriod"></canvas>
+        <canvas id="statusDistribution"></canvas>
+        <canvas id="topComplaintCategories"></canvas>
+        <canvas id="topSuppliers"></canvas>
+        <canvas id="topMarkets"></canvas>
+    </div>
     <script>
-        // Load the data from the CSV file
-        fetch('data/complaints.csv')
-            .then(response => response.text())
-            .then(data => {
-                const complaints = parseCSV(data);
-                createCharts(complaints);
-            });
+        // JavaScript to load CSV and render charts will go here
 
-        function parseCSV(data) {
-            const rows = data.split('\n').slice(1);
-            return rows.map(row => {
-                const fields = row.split(',');
-                return {
-                    date: fields[0],
-                    status: fields[1],
-                    category: fields[2],
-                    supplier: fields[3],
-                    market: fields[4]
-                };
-            });
+        // Dummy function to load CSV data
+        async function loadCSV() {
+            // Load and parse CSV data here
+            // Use the data to fill the charts
         }
 
-        function createCharts(complaints) {
-            // Chart.js code to create charts
-            const complaintCountsCtx = document.getElementById('complaintCountsChart').getContext('2d');
-            const statusDistributionCtx = document.getElementById('statusDistributionChart').getContext('2d');
-            const topCategoriesCtx = document.getElementById('topCategoriesChart').getContext('2d');
-            const topSuppliersCtx = document.getElementById('topSuppliersChart').getContext('2d');
-            const topMarketsCtx = document.getElementById('topMarketsChart').getContext('2d');
-
-            // Create charts...
-            // e.g., new Chart(complaintCountsCtx, { ... });
-            // Follow similar pattern for other charts
-        }
+        loadCSV();
     </script>
 </body>
 </html>
