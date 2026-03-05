@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Complaints Dashboard</h1>
+    <canvas id="complaintCountsChart"></canvas>
+    <canvas id="statusDistributionChart"></canvas>
+    <canvas id="topCategoriesChart"></canvas>
+    <canvas id="topSuppliersChart"></canvas>
+    <canvas id="topMarketsChart"></canvas>
+    <script>
+        // Load the data from the CSV file
+        fetch('data/complaints.csv')
+            .then(response => response.text())
+            .then(data => {
+                const complaints = parseCSV(data);
+                createCharts(complaints);
+            });
+
+        function parseCSV(data) {
+            const rows = data.split('\n').slice(1);
+            return rows.map(row => {
+                const fields = row.split(',');
+                return {
+                    date: fields[0],
+                    status: fields[1],
+                    category: fields[2],
+                    supplier: fields[3],
+                    market: fields[4]
+                };
+            });
+        }
+
+        function createCharts(complaints) {
+            // Chart.js code to create charts
+            const complaintCountsCtx = document.getElementById('complaintCountsChart').getContext('2d');
+            const statusDistributionCtx = document.getElementById('statusDistributionChart').getContext('2d');
+            const topCategoriesCtx = document.getElementById('topCategoriesChart').getContext('2d');
+            const topSuppliersCtx = document.getElementById('topSuppliersChart').getContext('2d');
+            const topMarketsCtx = document.getElementById('topMarketsChart').getContext('2d');
+
+            // Create charts...
+            // e.g., new Chart(complaintCountsCtx, { ... });
+            // Follow similar pattern for other charts
+        }
+    </script>
+</body>
+</html>
